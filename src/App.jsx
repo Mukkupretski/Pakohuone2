@@ -94,7 +94,7 @@ function Login({ expectedPassword, inputId = "password", onUnlock, placeholder =
           ENTER
         </button>
         <p className="login-message" aria-live="polite">
-          {hasError ? "ACCESS DENIED" : "\u00a0"}
+          {hasError ? "VÄÄRIN" : "\u00a0"}
         </p>
       </form>
     </main>
