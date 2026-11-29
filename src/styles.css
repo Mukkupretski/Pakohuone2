@@ -1,0 +1,240 @@
+:root {
+  color: #f2f2f2;
+  background: #050505;
+  font-family: "Courier New", Courier, monospace;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+.app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+  background: #050505;
+}
+
+.noise {
+  position: fixed;
+  z-index: -1;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  opacity: 0.17;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.9'/%3E%3C/svg%3E");
+  animation: static-shift 180ms steps(2, jump-none) infinite;
+}
+
+@keyframes static-shift {
+  0% {
+    transform: translate3d(-3%, 4%, 0);
+  }
+  20% {
+    transform: translate3d(4%, -2%, 0);
+  }
+  40% {
+    transform: translate3d(-4%, -3%, 0);
+  }
+  60% {
+    transform: translate3d(2%, 4%, 0);
+  }
+  80% {
+    transform: translate3d(4%, 2%, 0);
+  }
+  100% {
+    transform: translate3d(-2%, -4%, 0);
+  }
+}
+
+.screen {
+  width: 100%;
+  height: 100%;
+}
+
+.login-screen {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.login-form {
+  display: grid;
+  width: min(22rem, 100%);
+  gap: 0.75rem;
+}
+
+.password-input,
+.unlock-button,
+.nav-button {
+  border: 1px solid #777;
+  border-radius: 0;
+  background: rgb(6 6 6 / 75%);
+  letter-spacing: 0.16em;
+  transition:
+    border-color 120ms ease,
+    color 120ms ease,
+    background-color 120ms ease;
+}
+
+.password-input {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  color: #fff;
+  caret-color: #fff;
+  outline: none;
+}
+
+.password-input::placeholder {
+  color: #777;
+}
+
+.password-input:focus {
+  border-color: #fff;
+}
+
+.password-input--error {
+  border-color: #a54a4a;
+}
+
+.unlock-button {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+}
+
+.unlock-button:hover,
+.unlock-button:focus-visible,
+.nav-button:hover,
+.nav-button:focus-visible {
+  border-color: #fff;
+  background: rgb(255 255 255 / 10%);
+  outline: none;
+}
+
+.login-message {
+  min-height: 1rem;
+  margin: 0.2rem 0 0;
+  color: #b85c5c;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-align: center;
+}
+
+.content-screen {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.map-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.morse-screen {
+  display: grid;
+  place-items: center;
+  padding: clamp(2rem, 6vw, 5rem);
+}
+
+.morse-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  width: min(80vw, 60rem);
+  gap: clamp(0.8rem, 2.4vw, 2.5rem);
+}
+
+.morse-light {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid #444;
+  background: rgb(255 255 255 / 2%);
+  box-shadow: 0 0 0 rgb(255 255 255 / 0%);
+  transition:
+    background-color 45ms linear,
+    border-color 45ms linear,
+    box-shadow 45ms linear;
+}
+
+.morse-light--lit {
+  border-color: #fff;
+  background: #fff;
+  box-shadow:
+    0 0 1rem rgb(255 255 255 / 80%),
+    0 0 2.5rem rgb(255 255 255 / 35%);
+}
+
+.page-navigation {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 2;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.nav-button {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  place-items: center;
+  padding: 0;
+  color: #888;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.nav-button--active {
+  border-color: #ddd;
+  color: #fff;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noise {
+    animation: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .morse-grid {
+    grid-template-columns: repeat(4, 1fr);
+    width: min(76vw, 28rem);
+  }
+}
