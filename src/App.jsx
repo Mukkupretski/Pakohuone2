@@ -61,7 +61,7 @@ function Login({ expectedPassword, inputId = "password", onUnlock, placeholder =
   function handleSubmit(event) {
     event.preventDefault();
 
-    if (password === expectedPassword) {
+    if (password.toLowerCase() === expectedPassword) {
       onUnlock();
       return;
     }
